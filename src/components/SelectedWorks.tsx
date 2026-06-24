@@ -109,13 +109,9 @@ export function SelectedWorks() {
       {/* 4 featured cards */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-y-32 md:gap-x-8">
         {featured.map((project, index) => (
-          <motion.div
+          <div
             key={index}
             className={`${project.span} relative group cursor-pointer`}
-            initial={{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
-            whileInView={{ opacity: 1, clipPath: 'inset(0 0% 0 0)' }}
-            transition={{ duration: 1.1, delay: index * 0.08, ease: [0.76, 0, 0.24, 1] }}
-            viewport={{ once: true, margin: '-80px' }}
           >
             <TiltCard className="block w-full h-full">
               <Link to={`/project/${project.slug}`} className="block w-full h-full">
@@ -151,7 +147,7 @@ export function SelectedWorks() {
                 </div>
               </Link>
             </TiltCard>
-          </motion.div>
+          </div>
         ))}
       </div>
 

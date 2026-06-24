@@ -25,7 +25,7 @@ export function Navigation() {
   return (
     <>
       {/* Desktop nav */}
-      <nav className="fixed top-0 right-0 z-50 p-6 md:p-12 flex items-center gap-6 mix-blend-difference text-white">
+      <nav className="fixed top-0 right-0 z-[70] p-6 md:p-12 flex items-center gap-6 mix-blend-difference text-white">
         {navLinks.map((item) =>
           item.isLink ? (
             <Link
@@ -83,11 +83,11 @@ export function Navigation() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="fixed inset-0 z-40 bg-porta-bg text-porta-text flex flex-col justify-between px-8 py-24"
-            initial={{ clipPath: 'inset(0 0 100% 0)' }}
-            animate={{ clipPath: 'inset(0 0 0% 0)' }}
-            exit={{ clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed top-0 right-0 bottom-0 left-12 md:left-20 z-[60] bg-porta-bg text-porta-text flex flex-col justify-between px-8 py-24"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
           >
             {/* Links */}
             <div className="flex flex-col gap-2 mt-8">

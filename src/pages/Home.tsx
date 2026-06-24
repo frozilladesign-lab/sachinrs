@@ -59,16 +59,16 @@ export function Home() {
           },
           {
             text: 'experiences that merge',
-            indent: 'ml-[5%] md:ml-[10%]'
+            indent: 'ml-[2%] md:ml-[10%]'
           },
           {
             text: 'intuitive design with',
-            indent: 'ml-[10%] md:ml-[20%]',
+            indent: 'ml-[4%] md:ml-[20%]',
             muted: true
           },
           {
             text: 'robust engineering.',
-            indent: 'ml-[15%] md:ml-[30%]'
+            indent: 'ml-[6%] md:ml-[30%]'
           }]
           } />
         

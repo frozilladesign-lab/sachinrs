@@ -106,15 +106,14 @@ export function ParallaxStatement({ index, kicker, lines, caption }: ParallaxSta
       {/* Counter-parallax headline */}
       <motion.div className="absolute inset-0 z-[5] flex items-center" style={{ y: textY }}>
         <div className="px-6 md:px-12 w-full">
-          <h3 className="font-display text-[11vw] md:text-[7.5vw] font-medium uppercase tracking-tighter leading-[0.88]">
+          <h3 className="font-display text-[9vw] md:text-[7.5vw] font-medium uppercase tracking-tighter leading-[0.88]">
             {lines.map((line, i) => (
               <span key={i} className="block overflow-hidden">
                 <motion.span
                   className={`inline-block ${line.indent ?? ''} ${line.muted ? 'text-white/40 italic' : ''}`}
                   initial={{ y: '115%', skewY: 4 }}
-                  whileInView={{ y: '0%', skewY: 0 }}
+                  animate={{ y: '0%', skewY: 0 }}
                   transition={{ duration: 1.1, delay: i * 0.12, ease: [0.76, 0, 0.24, 1] }}
-                  viewport={{ once: true, margin: '-15%' }}
                 >
                   {line.text}
                 </motion.span>

@@ -49,6 +49,7 @@ const recommendations = [
 export function Recommendations() {
   const [hovered, setHovered] = useState<number | null>(null);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
+  const [expanded, setExpanded] = useState<number | null>(null);
 
   return (
     <section className="w-full py-32 md:py-48 px-6 md:px-12 bg-white text-porta-text relative">
@@ -73,34 +74,54 @@ export function Recommendations() {
       <div className="grid grid-cols-1 md:grid-cols-12">
         <div className="md:col-span-10 md:col-start-3 flex flex-col">
           {recommendations.map((rec, index) => (
-            <motion.div
-              key={index}
-              className="w-full flex items-center gap-5 py-7 md:py-10 border-b border-porta-text/10 group cursor-default"
-              onMouseEnter={() => setHovered(index)}
-              onMouseLeave={() => setHovered(null)}
-              onMouseMove={(e) => setCursor({ x: e.clientX, y: e.clientY })}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              viewport={{ once: true }}
-            >
-              {/* Avatar */}
-              <img
-                src={rec.avatar}
-                alt={rec.name}
-                className="w-12 h-12 md:w-14 md:h-14 rounded-full object-cover flex-shrink-0 grayscale group-hover:grayscale-0 transition-all duration-500"
-              />
+            <div key={index} className="border-b border-porta-text/10">
+              <div
+                className="w-full flex items-center gap-5 py-7 md:py-10 group cursor-pointer md:cursor-default"
+                onMouseEnter={() => setHovered(index)}
+                onMouseLeave={() => setHovered(null)}
+                onMouseMove={(e) => setCursor({ x: e.clientX, y: e.clientY })}
+                onClick={() => setExpanded((v) => (v === index ? null : index))}
+              >
+                {/* Avatar */}
+                <img
+                  src={rec.avatar}
+                  alt={rec.name}
+                  className="w-12 h-12 md:w-14 md:h-14 rounded-full object-cover flex-shrink-0 grayscale group-hover:grayscale-0 transition-all duration-500"
+                />
 
-              {/* Name + role */}
-              <div className="flex-1 min-w-0">
-                <p className="font-display text-xl md:text-2xl font-medium group-hover:text-porta-olive transition-colors duration-300 truncate">
-                  {rec.name}
-                </p>
-                <p className="text-xs tracking-widest uppercase text-porta-text/40 mt-1 truncate">
-                  {rec.title} — {rec.company}
-                </p>
+                {/* Name + role */}
+                <div className="flex-1 min-w-0">
+                  <p className="font-display text-xl md:text-2xl font-medium group-hover:text-porta-olive transition-colors duration-300 truncate">
+                    {rec.name}
+                  </p>
+                  <p className="text-xs tracking-widest uppercase text-porta-text/40 mt-1 truncate">
+                    {rec.title} — {rec.company}
+                  </p>
+                </div>
+
+                {/* Mobile expand indicator */}
+                <span className="md:hidden text-porta-text/40 text-xl flex-shrink-0 transition-transform duration-300" style={{ transform: expanded === index ? 'rotate(45deg)' : 'none' }}>
+                  +
+                </span>
               </div>
-            </motion.div>
+
+              {/* Mobile tap-to-expand quote */}
+              <AnimatePresence>
+                {expanded === index && (
+                  <motion.div
+                    className="md:hidden overflow-hidden"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <p className="text-sm font-light leading-relaxed text-porta-text/70 italic border-l-2 border-porta-olive pl-4 pb-7">
+                      "{rec.text}"
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           ))}
         </div>
       </div>

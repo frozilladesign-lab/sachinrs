@@ -160,7 +160,7 @@ function AppContent() {
         <ScrollToTop />
 
         {/* Footer */}
-        <footer className="w-full py-12 px-6 md:px-12 pl-18 md:pl-32 bg-black text-white/50 flex flex-col md:flex-row justify-between items-start md:items-center text-xs tracking-widest uppercase border-t border-white/10">
+        <footer className="w-full py-12 px-6 md:px-12 pl-16 md:pl-32 bg-black text-white/50 flex flex-col md:flex-row justify-between items-start md:items-center text-xs tracking-widest uppercase border-t border-white/10">
           <div>© 2026 Sachin Silva</div>
           <div className="mt-4 md:mt-0">Galle, Sri Lanka</div>
           <div className="mt-4 md:mt-0 flex gap-6">
